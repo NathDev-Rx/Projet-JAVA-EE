@@ -47,10 +47,10 @@
         </configuration>
         <executions>
           <execution>
-            <id>transform-war-for-wildfly42</id>
-            <phase>package</phase>
+            <id>transform-classes-for-wildfly42</id>
+            <phase>process-classes</phase>
             <goals>
-              <goal>jar</goal>
+              <goal>transform</goal>
             </goals>
           </execution>
         </executions>
