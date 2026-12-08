@@ -15,8 +15,8 @@ public class LivreServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/plain");
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter().println("Backend NovaTech : la Servlet /livres répond.");
+    	request.setAttribute("message", "La Servlet a préparé cette réponse.");
+    	request.getRequestDispatcher("/WEB-INF/jsp/liste.jsp")
+    	       .forward(request, response);
     }
 }
