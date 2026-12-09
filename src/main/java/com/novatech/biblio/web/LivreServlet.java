@@ -81,11 +81,6 @@ public class LivreServlet extends HttpServlet {
             case "editer":
                 editer(request, response);
                 break;
-            case "supprimer":
-                // Compatibilité avec un lien <a href="...?action=supprimer&id=..">.
-                // La forme recommandée est le formulaire POST (voir la doc).
-                supprimer(request, response);
-                break;
             default:
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST,
                         "Action inconnue : " + action);
