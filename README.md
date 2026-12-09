@@ -6,5 +6,5 @@ tout le code de notre tp ainsi que les branches attribuées a chacun
 Contrôleur `LivreServlet` + validation `LivreValidator`. Documentation complète : [docs/BACKEND.md](docs/BACKEND.md).
 
 ```
-mvn clean package   # -> target/bibliotheque.war (javax.*, à déployer sur WildFly 13 / 26)
+mvn clean package   # -> target/bibliotheque.war (Jakarta EE 10, Java 21, WildFly 42)
 ```
