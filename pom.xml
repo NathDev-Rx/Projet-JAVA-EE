@@ -17,7 +17,6 @@
     </properties>
 
     <dependencies>
-        <!-- API fournie par le serveur Jakarta EE -->
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-api</artifactId>
