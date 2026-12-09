@@ -1,11 +1,9 @@
 package com.novatech.biblio.dao;
 
-import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.TypedQuery;
-import com.novatech.biblio.model.Livre;
 
 /** Accès transactionnel aux livres avec le contexte géré par le serveur. */
 @Stateless
