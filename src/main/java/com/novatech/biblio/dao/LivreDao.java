@@ -1,17 +1,17 @@
 package com.novatech.biblio.dao;
 
 import java.util.List;
-import javax.ejb.Stateless;
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-import javax.persistence.TypedQuery;
+import jakarta.ejb.Stateless;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 import com.novatech.biblio.model.Livre;
 
 /** Accès transactionnel aux livres avec le contexte géré par le serveur. */
 @Stateless
 public class LivreDao {
 
-    @PersistenceContext(unitName = "BibliothequePU")
+    @PersistenceContext(unitName = "bibliotheque")
     private EntityManager entityManager;
 
     public List<Livre> trouverTous() {

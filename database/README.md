@@ -4,7 +4,7 @@ Le script `schema.sql` prépare le schéma dédié `bibliotheque_novatech` et la
 
 ## Connexion à WildFly
 
-La persistence unit `BibliothequePU` attend la datasource JTA `java:/jdbc/BibliothequeDS`.
+La persistence unit `bibliotheque` attend la datasource JTA `java:/jdbc/BibliothequeDS`.
 
 1. Le pilote MariaDB Connector/J 4.0.0 est fourni à WildFly comme déploiement JDBC (`mariadb-java-client-4.0.0.jar`). N'ajoutez pas le JAR du pilote à `WEB-INF/lib`. Pour une autre installation, déployez un pilote compatible Java 21 et indiquez son nom exact au driver WildFly.
 2. Dans la console CLI de WildFly, configurez la datasource avec une URL correspondant à votre serveur :
