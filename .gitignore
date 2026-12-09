@@ -1,2 +1,7 @@
-/target/
 /bin/
+/target/
+
+# Fichiers propres à Eclipse
+.classpath
+.project
+.settings/
