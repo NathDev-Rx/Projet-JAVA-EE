@@ -6,29 +6,22 @@
 
     <groupId>com.novatech</groupId>
     <artifactId>bibliotheque</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <packaging>war</packaging>
+    <name>Bibliotheque NovaTech</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>8</maven.compiler.release>
+        <maven.compiler.release>21</maven.compiler.release>
         <failOnMissingWebXml>false</failOnMissingWebXml>
     </properties>
 
     <dependencies>
+        <!-- API fournie par le serveur Jakarta EE -->
         <dependency>
-            <groupId>javax</groupId>
-            <artifactId>javaee-api</artifactId>
-            <!-- 8.0 (et non 7.0) : l'entite Livre utilise @NotBlank (Bean Validation 2.0).
-                 Toujours en javax.*, donc conforme au TP. -->
-            <version>8.0</version>
-            <scope>provided</scope>
-        </dependency>
-        <!-- JSTL (c:forEach, c:out...) : fournie par WildFly, d'ou "provided" -->
-        <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>jstl</artifactId>
-            <version>1.2</version>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>10.0.0</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

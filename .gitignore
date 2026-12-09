@@ -1,6 +1,7 @@
+/bin/
 /target/
 
-# Fichiers propres a Eclipse (chacun a les siens)
+# Fichiers propres à Eclipse
 .classpath
 .project
 .settings/
