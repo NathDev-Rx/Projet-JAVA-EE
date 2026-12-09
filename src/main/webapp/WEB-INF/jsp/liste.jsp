@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -18,31 +19,33 @@
 
     <!-- Messages de succes -->
     <c:if test="${not empty message}">
-        <div class="alert alert-success">${message}</div>
+        <div class="alert alert-success"><c:out value="${message}"/></div>
     </c:if>
 
     <!-- Messages d'erreur -->
     <c:if test="${not empty erreur}">
-        <div class="alert alert-error">${erreur}</div>
+        <div class="alert alert-error"><c:out value="${erreur}"/></div>
     </c:if>
 
     <!-- Barre de recherche -->
     <div class="search-bar">
         <form action="${pageContext.request.contextPath}/livres" method="get">
             <input type="hidden" name="action" value="rechercher">
-            <input type="text" name="motCle" value="${motCle}"
+            <input type="text" name="motCle" value="${fn:escapeXml(motCle)}"
                    placeholder="Rechercher par titre ou auteur..."
                    class="search-input">
             <button type="submit" class="btn btn-search">Rechercher</button>
             <c:if test="${not empty motCle}">
-                <a href="${pageContext.request.contextPath}/livres" class="btn btn-secondary">Tout afficher</a>
+                <a href="${pageContext.request.contextPath}/livres"
+                   class="btn btn-secondary">Tout afficher</a>
             </c:if>
         </form>
     </div>
 
     <!-- Bouton Ajouter -->
     <div class="actions-top">
-        <a href="${pageContext.request.contextPath}/livres?action=nouveau" class="btn btn-primary">
+        <a href="${pageContext.request.contextPath}/livres?action=nouveau"
+           class="btn btn-primary">
             + Ajouter un livre
         </a>
     </div>
@@ -54,7 +57,9 @@
                 <p>Aucun livre trouve.</p>
                 <c:if test="${not empty motCle}">
                     <p>Essayez avec un autre mot-cle ou
-                       <a href="${pageContext.request.contextPath}/livres">affichez tout le catalogue</a>.
+                       <a href="${pageContext.request.contextPath}/livres">
+                           affichez tout le catalogue
+                       </a>.
                     </p>
                 </c:if>
             </div>
@@ -73,24 +78,32 @@
                 <tbody>
                     <c:forEach var="livre" items="${livres}">
                         <tr>
-                            <td class="col-id">${livre.id}</td>
-                            <td>${livre.titre}</td>
-                            <td>${livre.auteur}</td>
-                            <td class="col-annee">${livre.anneePublication}</td>
+                            <td class="col-id"><c:out value="${livre.id}"/></td>
+                            <td><c:out value="${livre.titre}"/></td>
+                            <td><c:out value="${livre.auteur}"/></td>
+                            <td class="col-annee">
+                                <c:out value="${livre.anneePublication}"/>
+                            </td>
                             <td class="col-actions">
-                                <a href="${pageContext.request.contextPath}/livres?action=editer&id=${livre.id}"
+                                <a href="${pageContext.request.contextPath}/livres?action=editer&amp;id=${livre.id}"
                                    class="btn btn-small btn-edit">Modifier</a>
-                                <a href="${pageContext.request.contextPath}/livres?action=supprimer&id=${livre.id}"
-                                   class="btn btn-small btn-delete"
-                                   onclick="return confirm('Supprimer le livre : ${livre.titre} ?');">
-                                    Supprimer
-                                </a>
+                                <form action="${pageContext.request.contextPath}/livres"
+                                      method="post"
+                                      style="display:inline"
+                                      onsubmit="return confirm('Supprimer ce livre ?');">
+                                    <input type="hidden" name="action" value="supprimer">
+                                    <input type="hidden" name="id" value="${livre.id}">
+                                    <button type="submit"
+                                            class="btn btn-small btn-delete">
+                                        Supprimer
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     </c:forEach>
                 </tbody>
             </table>
-            <p class="count">${livres.size()} livre(s) affiche(s)</p>
+            <p class="count"><c:out value="${livres.size()}"/> livre(s) affiche(s)</p>
         </c:otherwise>
     </c:choose>
 </div>

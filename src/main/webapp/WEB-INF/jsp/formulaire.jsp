@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -33,13 +34,14 @@
             <strong>Veuillez corriger les erreurs suivantes :</strong>
             <ul>
                 <c:forEach var="e" items="${erreurs}">
-                    <li>${e}</li>
+                    <li><c:out value="${e}"/></li>
                 </c:forEach>
             </ul>
         </div>
     </c:if>
 
-    <form action="${pageContext.request.contextPath}/livres" method="post" class="form-livre" novalidate>
+    <form action="${pageContext.request.contextPath}/livres"
+          method="post" class="form-livre" novalidate>
         <!-- Action : ajouter ou modifier -->
         <c:choose>
             <c:when test="${not empty livre.id}">
@@ -53,22 +55,25 @@
 
         <div class="form-group">
             <label for="titre">Titre <span class="required">*</span></label>
-            <input type="text" id="titre" name="titre" value="${livre.titre}"
+            <input type="text" id="titre" name="titre"
+                   value="${fn:escapeXml(livre.titre)}"
                    maxlength="100" placeholder="Titre de l'ouvrage" required>
             <span class="hint">100 caracteres maximum</span>
         </div>
 
         <div class="form-group">
             <label for="auteur">Auteur <span class="required">*</span></label>
-            <input type="text" id="auteur" name="auteur" value="${livre.auteur}"
+            <input type="text" id="auteur" name="auteur"
+                   value="${fn:escapeXml(livre.auteur)}"
                    maxlength="60" placeholder="Nom de l'auteur" required>
             <span class="hint">60 caracteres maximum</span>
         </div>
 
         <div class="form-group">
             <label for="anneePublication">Annee de publication <span class="required">*</span></label>
-            <input type="number" id="anneePublication" name="anneePublication"
-                   value="${livre.anneePublication}"
+            <input type="text" inputmode="numeric" id="anneePublication"
+                   name="anneePublication"
+                   value="${fn:escapeXml(not empty anneeSaisie ? anneeSaisie : livre.anneePublication)}"
                    placeholder="ex: 2024" required>
             <span class="hint">Nombre entier obligatoire</span>
         </div>
@@ -80,7 +85,8 @@
                     <c:otherwise>Ajouter le livre</c:otherwise>
                 </c:choose>
             </button>
-            <a href="${pageContext.request.contextPath}/livres" class="btn btn-secondary">Annuler</a>
+            <a href="${pageContext.request.contextPath}/livres"
+               class="btn btn-secondary">Annuler</a>
         </div>
     </form>
 </div>

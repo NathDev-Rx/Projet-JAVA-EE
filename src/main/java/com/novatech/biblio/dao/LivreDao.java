@@ -1,17 +1,19 @@
 package com.novatech.biblio.dao;
 
 import java.util.List;
+
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+
 import com.novatech.biblio.model.Livre;
 
 /** Accès transactionnel aux livres avec le contexte géré par le serveur. */
 @Stateless
 public class LivreDao {
 
-    @PersistenceContext(unitName = "bibliotheque")
+    @PersistenceContext(unitName = "BibliothequePU")
     private EntityManager entityManager;
 
     public List<Livre> trouverTous() {
@@ -32,6 +34,7 @@ public class LivreDao {
         if (terme == null || terme.trim().isEmpty()) {
             return trouverTous();
         }
+
         TypedQuery<Livre> query = entityManager.createQuery(
                 "SELECT l FROM Livre l "
                 + "WHERE LOWER(l.titre) LIKE :terme "
